@@ -60,8 +60,9 @@ async function getMeshDbData(endpoint: string) {
 
     const promise = fetchFromMeshDb(endpoint).then((data) => {
         cache.set(endpoint, { data, time: Date.now() })
-        pending.delete(endpoint)
         return data
+    }).finally(() => {
+    pending.delete(endpoint)
     })
 
     pending.set(endpoint, promise)
